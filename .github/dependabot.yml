@@ -7,10 +7,6 @@ updates:
     interval: "weekly"
     time: '00:00'
   open-pull-requests-limit: 2
-  reviewers:
-    - sundowndev
-  assignees:
-    - sundowndev
   commit-message:
     prefix: fix
     prefix-development: chore
@@ -20,6 +16,16 @@ updates:
   # Look for a `Dockerfile` in the `root` directory
   directory: "/"
   # Check for updates once a week
+  schedule:
+    interval: "weekly"
+  open-pull-requests-limit: 2
+- package-ecosystem: "gomod"
+  directory: "/"
+  schedule:
+    interval: "weekly"
+  open-pull-requests-limit: 2
+- package-ecosystem: "npm"
+  directory: "/web/client"
   schedule:
     interval: "weekly"
   open-pull-requests-limit: 2
