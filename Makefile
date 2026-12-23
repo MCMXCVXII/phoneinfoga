@@ -2,7 +2,6 @@
 SHELL=/bin/bash
 # Go parameters
 GOCMD=go
-GOBINPATH=$(shell $(GOCMD) env GOPATH)/bin
 GOMOD=$(GOCMD) mod
 GOBUILD=$(GOCMD) build
 GOCLEAN=$(GOCMD) clean
@@ -50,12 +49,15 @@ clean:
 lint:
 	golangci-lint run -v --timeout=2m
 
+.PHONY: install-build-tools
+install-build-tools:
+	$(GOINSTALL) github.com/swaggo/swag/cmd/swag@v1.16.3
+
 .PHONY: install-tools
-install-tools:
+install-tools: install-build-tools
 	$(GOINSTALL) gotest.tools/gotestsum@v1.6.3
 	$(GOINSTALL) github.com/vektra/mockery/v2@v2.38.0
-	$(GOINSTALL) github.com/swaggo/swag/cmd/swag@v1.16.3
-	@which golangci-lint > /dev/null 2>&1 || (curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | bash -s -- -b $(GOBINPATH) v1.46.2)
+	$(GOINSTALL) github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 
 go.mod: FORCE
 	$(GOMOD) tidy

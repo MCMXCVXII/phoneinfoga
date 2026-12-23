@@ -1,13 +1,14 @@
 name: Homebrew Bump Formula
+
+# Publishing is disabled in this fork, including for reusable workflow calls.
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
+  workflow_call:
+
+permissions: {}
+
 jobs:
-  homebrew:
-    runs-on: macos-latest
+  disabled:
+    if: github.repository != 'MCMXCVXII/phoneinfoga'
+    runs-on: ubuntu-latest
     steps:
-      - uses: dawidd6/action-homebrew-bump-formula@v3
-        with:
-          token: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
-          formula: phoneinfoga
+      - run: "true"

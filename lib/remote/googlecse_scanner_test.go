@@ -314,10 +314,24 @@ func TestGoogleCSEScanner_Scan_Success(t *testing.T) {
 			}
 
 			got, errs := remote.Scan(tt.number, tt.opts)
-			if len(tt.wantErrors) > 0 {
-				assert.Equal(t, tt.wantErrors, errs)
-			} else {
-				assert.Len(t, errs, 0)
+			assert.Len(t, errs, len(tt.wantErrors))
+			for name, want := range tt.wantErrors {
+				apiErr, ok := want.(*googleapi.Error)
+				if !ok {
+					assert.Equal(t, want, errs[name])
+					continue
+				}
+
+				// Compare the API response without depending on the SDK's private error wrapper.
+				var actual *googleapi.Error
+				if assert.ErrorAs(t, errs[name], &actual) && assert.NotNil(t, actual) {
+					assert.Equal(t, apiErr.Code, actual.Code)
+					assert.Equal(t, apiErr.Message, actual.Message)
+					assert.Equal(t, apiErr.Details, actual.Details)
+					assert.Equal(t, apiErr.Body, actual.Body)
+					assert.Equal(t, apiErr.Header, actual.Header)
+					assert.Equal(t, apiErr.Errors, actual.Errors)
+				}
 			}
 			assert.Equal(t, tt.expected, got)
 		})
